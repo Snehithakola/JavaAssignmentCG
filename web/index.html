@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📅 Calendar Application</h1>
+            <p class="subtitle">Manage your events and appointments</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Add Event Section -->
+            <div class="card">
+                <h2>➕ Add New Event</h2>
+                <form id="eventForm">
+                    <div class="form-group">
+                        <label for="eventTitle">Event Title</label>
+                        <input type="text" id="eventTitle" placeholder="Enter event title" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eventDate">Date</label>
+                            <input type="date" id="eventDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="startTime">Start Time</label>
+                            <input type="time" id="startTime" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="endTime">End Time</label>
+                            <input type="time" id="endTime" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Add Event</button>
+                </form>
+                <div id="addMessage" class="message"></div>
+            </div>
+
+            <!-- View Options -->
+            <div class="card">
+                <h2>👀 View Events</h2>
+                <div class="button-grid">
+                    <button onclick="showTodayEvents()" class="btn btn-secondary">
+                        Today's Events
+                    </button>
+                    <button onclick="showRemainingEvents()" class="btn btn-secondary">
+                        Remaining Today
+                    </button>
+                    <button onclick="showSpecificDayForm()" class="btn btn-secondary">
+                        Specific Day
+                    </button>
+                    <button onclick="showAllEvents()" class="btn btn-secondary">
+                        All Events
+                    </button>
+                </div>
+                
+                <div id="specificDayForm" class="specific-day-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="specificDate">Select Date</label>
+                        <input type="date" id="specificDate">
+                        <button onclick="showEventsForDate()" class="btn btn-primary">Show Events</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Find Available Slot -->
+            <div class="card">
+                <h2>🔍 Find Available Slot</h2>
+                <form id="slotForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="slotDuration">Duration (minutes)</label>
+                            <input type="number" id="slotDuration" min="15" step="15" value="60" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="slotDate">Date</label>
+                            <input type="date" id="slotDate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startHour">Start Hour (0-23)</label>
+                            <input type="number" id="startHour" min="0" max="23" value="9" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="endHour">End Hour (0-23)</label>
+                            <input type="number" id="endHour" min="0" max="24" value="17" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Find Slot</button>
+                </form>
+                <div id="slotMessage" class="message"></div>
+            </div>
+
+            <!-- Events Display -->
+            <div class="card" id="eventsDisplay" style="display: none;">
+                <div class="card-header">
+                    <h2 id="eventsTitle">Events</h2>
+                    <button onclick="closeEventsDisplay()" class="btn-close">✕</button>
+                </div>
+                <div id="eventsList" class="events-list"></div>
+            </div>
+
+            <!-- Stats and Actions -->
+            <div class="card stats-card">
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalEvents">0</div>
+                        <div class="stat-label">Total Events</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="todayEvents">0</div>
+                        <div class="stat-label">Today's Events</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="upcomingEvents">0</div>
+                        <div class="stat-label">Upcoming</div>
+                    </div>
+                </div>
+                <button onclick="clearAllEvents()" class="btn btn-danger">Clear All Events</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="calendar.js"></script>
+</body>
+</html>
